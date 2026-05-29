@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rocky AR</title>
+
+  <!-- MindAR -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mind-ar-image-aframe.prod.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+    }
+
+    .hint {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      color: white;
+      font-family: sans-serif;
+      background: rgba(0,0,0,0.4);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="hint">Apunta a la imagen para ver a Rocky 🐶</div>
+
+<a-scene
+    mindar-image="imageTargetSrc: ../assets/rocky-target.mind;"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    renderer="colorManagement: true">
+
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+  <a-entity mindar-image-target="targetIndex: 0">
+
+    <a-gltf-model
+        src="../assets/modelos/rocky.glb"
+        position="0 0 0"
+        scale="0.6 0.6 0.6"
+        rotation="0 180 0">
+    </a-gltf-model>
+
+  </a-entity>
+
+</a-scene>
+
+</body>
+</html>
